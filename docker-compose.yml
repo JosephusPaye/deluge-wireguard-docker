@@ -36,6 +36,21 @@ services:
       - 6881:6881/udp
       - 58846:58846 #optional
     restart: unless-stopped
+  jackett: # used for torrent search
+    image: lscr.io/linuxserver/jackett:latest
+    container_name: jackett
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Australia/Sydney
+      - AUTO_UPDATE=true #optional
+      - RUN_OPTS= #optional
+    volumes:
+      - ./config:/config
+      - deluge-downloads:/downloads
+    ports:
+      - 9117:9117
+    restart: unless-stopped
 #  qbittorrent:
 #    image: lscr.io/linuxserver/qbittorrent
 #    container_name: qbittorrent

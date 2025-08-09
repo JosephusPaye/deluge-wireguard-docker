@@ -16,5 +16,9 @@ PreDown = iptables -t nat -D POSTROUTING -o wg+ -j MASQUERADE
 
 - Setup downloads to go to `/downloads/Deluge/Downloading` and completed downloads to `/downloads/Deluge/Complete`. The `/downloads` folder is a persistent volume that can be accessed from the host.
 
+- Open the Jackett webui and add the indexers to search using "Add indexer" button. The Pirate Bay, BitSearch, etc seem to be a public ones that work.
+
+- Run a torrent search directly from the Jackett web ui using the "Manual search" button. Copy the magnet links in the "Download" column and add to the Deluge web UI to download. The Pirate Bay is one indexer that provides magnet links.
+
 - When done, shut down with `./down.sh`
 
