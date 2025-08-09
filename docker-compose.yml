@@ -1,0 +1,59 @@
+services:
+  wireguard:
+    image: lscr.io/linuxserver/wireguard
+    container_name: wireguard
+    cap_add:
+      - NET_ADMIN
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Australia/Sydney
+    volumes:
+      - ./config:/config
+      - /lib/modules:/lib/modules
+    networks:
+      default:
+        ipv4_address: 172.20.0.50
+    sysctls:
+      - net.ipv4.conf.all.src_valid_mark=1
+    restart: unless-stopped
+  deluge:
+    image: lscr.io/linuxserver/deluge:latest
+    container_name: deluge
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Australia/Sydney
+      - DELUGE_LOGLEVEL=error #optional
+      - DELUGE_WEBUI_USERNAME=admin # username/password is the default, changing here doesn't work
+      - DELUGE_WEBUI_PASSWORD=deluge
+    volumes:
+      - ./config:/config
+      - deluge-downloads:/downloads
+    ports:
+      - 8112:8112
+      - 6881:6881
+      - 6881:6881/udp
+      - 58846:58846 #optional
+    restart: unless-stopped
+#  qbittorrent:
+#    image: lscr.io/linuxserver/qbittorrent
+#    container_name: qbittorrent
+#    environment:
+#      - PUID=1000
+#      - PGID=1000
+#      - TZ=Europe/London
+#      - WEBUI_PORT=8080
+#    volumes:
+#      - downloads:/downloads
+#    ports:
+#      - 8080:8080
+#    restart: unless-stopped
+networks:
+  default:
+    name: wgnet
+    external: true
+volumes:
+  deluge-downloads:
+    name: deluge-downloads
+
